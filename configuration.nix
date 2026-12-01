@@ -130,7 +130,7 @@ in {
   users.users.david = {
     shell = pkgs.zsh;
     isNormalUser = true;
-    extraGroups = [ "wheel" "docker" "uucp" "input" "vmware" "kvm" "dialout" "wireshark" ];
+    extraGroups = [ "wheel" "docker" "uucp" "input" "vmware" "kvm" "dialout" "wireshark" "cdrom" ];
     packages = with pkgs; [
       pamixer
       tree
@@ -214,6 +214,14 @@ in {
     xdotool
     wireshark
     iw
+    xorriso
+    dvdplusrwtools
+    cdrtools
+    cdparanoia
+    abcde
+    ddrescue
+    handbrake
+    libdvdcss
   ];
 
   fonts.packages = with pkgs; [

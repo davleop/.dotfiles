@@ -145,6 +145,27 @@ return {
         -- reads compile_commands.json for include paths.
         vim.lsp.enable('clangd')
 
+        -- gopls (Go): same story as clangd -- provided from PATH by a project's
+        -- Nix dev shell, not Mason. Enable the default config lspconfig ships
+        -- (lsp/gopls.lua); it attaches to go buffers using whatever gopls is
+        -- first on PATH (native, no patchelf needed).
+        vim.lsp.enable('gopls')
+
+        -- Unlike clangd, gopls resolves its root_dir asynchronously (it shells
+        -- out to `go env`), so the enable above frequently misses a go buffer
+        -- that is already open when this config loads (e.g. `nvim main.go`) --
+        -- the client never attaches and `K` falls back to a man-page split.
+        -- Re-running enable on the go FileType, and a few times just after
+        -- startup, lands once gopls is ready and attaches it -- exactly what
+        -- running `:lua vim.lsp.enable('gopls')` by hand does.
+        vim.api.nvim_create_autocmd('FileType', {
+            pattern = 'go',
+            callback = function() vim.lsp.enable('gopls') end,
+        })
+        for _, ms in ipairs({ 100, 400, 1000 }) do
+            vim.defer_fn(function() vim.lsp.enable('gopls') end, ms)
+        end
+
         local cmp = require('cmp')
 
         require('luasnip.loaders.from_vscode').lazy_load()

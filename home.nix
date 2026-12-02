@@ -29,6 +29,7 @@ in
   # Define an X cursor theme so apps (notably Chrome) stop falling back to the
   # oversized built-in X11 core cursor.
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.bibata-cursors;
